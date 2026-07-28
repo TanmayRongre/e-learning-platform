@@ -1,45 +1,105 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 
+const faqs = [
+  {
+    question: "Who are the courses designed for?",
+    answer: "Our courses are built for beginners through advanced professionals. Each course clearly states the prerequisite level so you can pick the right starting point."
+  },
+  {
+    question: "Do I get a certificate after completion?",
+    answer: "Yes! Every completed course earns you a verified digital certificate you can share directly on LinkedIn and your resume."
+  },
+  {
+    question: "Can I learn at my own pace?",
+    answer: "Absolutely. All course videos and materials are available on-demand. No fixed schedules — learn whenever and wherever suits you."
+  },
+  {
+    question: "Is there a refund policy?",
+    answer: "We offer a 30-day money-back guarantee on all paid courses, no questions asked."
+  }
+];
+
+const features = [
+  {
+    title: "Self-paced learning",
+    desc: "Access courses on your schedule. Pause, replay, and revisit material as many times as you need.",
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+      </svg>
+    ),
+  },
+  {
+    title: "Student self-service",
+    desc: "Review your enrolled courses, track progress, and manage bookmarks all from your personal classroom.",
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="12" cy="8" r="4"/><path d="M6 20v-2a6 6 0 0 1 12 0v2"/>
+      </svg>
+    ),
+  },
+  {
+    title: "Expert instructors",
+    desc: "Learn from seasoned professionals actively working in their fields — real knowledge for real careers.",
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+      </svg>
+    ),
+  },
+];
+
 export default function Home() {
+  const [showFAQ, setShowFAQ] = useState(false);
+
   return (
     <div className="page-container">
+
+      {}
       <section className="hero-section">
         <div className="hero-content">
-          <h1>Master Your Skills, Shape Your Future</h1>
+          <div className="hero-label">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="12"/></svg>
+            E-LEARNING PLATFORM
+          </div>
+          <h1>Master your skills, shape your future.</h1>
           <p>
-            Join over 10,000+ professionals worldwide learning high-demand skills in programming, design, business, and technology from certified industry experts.
+            Join 15,000+ professionals learning programming, design, and technology
+            from certified industry experts — at your own pace.
           </p>
           <div className="hero-buttons">
-            <Link to="/courses" className="btn btn-primary">
-              Browse Courses
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            <Link to="/courses" className="btn btn-highlight">
+              Browse Courses →
             </Link>
             <Link to="/about" className="btn btn-secondary">
-              Learn More
+              Meet the team
             </Link>
           </div>
         </div>
 
-        <div className="hero-image-wrapper">
-          <div className="hero-glow"></div>
-          <svg className="hero-svg" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
-            {/* Dynamic visual graphic element representing science/code learning */}
-            <circle cx="250" cy="250" r="160" stroke="#6366f1" strokeWidth="4" strokeDasharray="10 15" opacity="0.6"/>
-            <circle cx="250" cy="250" r="120" stroke="#d946ef" strokeWidth="2" strokeDasharray="5 5" opacity="0.4"/>
-            <rect x="175" y="175" width="150" height="150" rx="20" fill="url(#grad)" stroke="#6366f1" strokeWidth="2" opacity="0.8"/>
-            <circle cx="250" cy="250" r="40" fill="#0f172a" stroke="#d946ef" strokeWidth="4"/>
-            <path d="M240 235l25 15-25 15z" fill="#d946ef"/>
-            <defs>
-              <linearGradient id="grad" x1="175" y1="175" x2="325" y2="325" gradientUnits="userSpaceOnUse">
-                <stop stopColor="#6366f1" stopOpacity="0.2"/>
-                <stop offset="1" stopColor="#d946ef" stopOpacity="0.2"/>
-              </linearGradient>
-            </defs>
-          </svg>
+        <div className="hero-side-card">
+          <div className="hero-side-label">PLATFORM HIGHLIGHTS</div>
+          <h3>Separate dashboards built for focused daily learning.</h3>
+          <p>
+            Track progress, manage bookmarks, and continue where you left off
+            without losing context.
+          </p>
         </div>
       </section>
 
+      {}
+      <div className="feature-row">
+        {features.map((f, i) => (
+          <div className="feature-card" key={i}>
+            <div className="feature-icon">{f.icon}</div>
+            <h3>{f.title}</h3>
+            <p>{f.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      {}
       <section className="stats-container">
         <div className="stat-card">
           <div className="stat-num">50+</div>
@@ -51,22 +111,58 @@ export default function Home() {
         </div>
         <div className="stat-card">
           <div className="stat-num">15k+</div>
-          <div className="stat-label">Active Enrolled Students</div>
+          <div className="stat-label">Active Students</div>
         </div>
         <div className="stat-card">
           <div className="stat-num">98%</div>
-          <div className="stat-label">Course Completion Rate</div>
+          <div className="stat-label">Completion Rate</div>
         </div>
       </section>
 
-      <section className="section-header" style={{ marginTop: '5rem' }}>
-        <h2>Start Learning Today</h2>
-        <p>Choose from our top-rated, project-based curriculum path designed for real-world scenarios.</p>
-        <div style={{ marginTop: '2rem' }}>
-          <Link to="/courses" className="btn btn-primary" style={{ padding: '0.75rem 2rem' }}>
-            Explore Our Curated Catalog
+      {}
+      <section className="section-header" style={{ marginTop: '3rem' }}>
+        <h2>Start learning today</h2>
+        <p>Choose from our top-rated, project-based curriculum designed for real-world scenarios.</p>
+        <div style={{ marginTop: '1.5rem' }}>
+          <Link to="/courses" className="btn btn-primary">
+            Explore our catalog
           </Link>
         </div>
+      </section>
+
+      {}
+      <section className="faq-section">
+        <div className="faq-toggle-header">
+          <h2>Frequently asked questions</h2>
+          <button
+            id="faq-toggle-btn"
+            className="faq-toggle-btn"
+            onClick={() => setShowFAQ(prev => !prev)}
+          >
+            {showFAQ ? (
+              <>
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="m18 15-6-6-6 6"/></svg>
+                Hide answers
+              </>
+            ) : (
+              <>
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="m6 9 6 6 6-6"/></svg>
+                Show answers
+              </>
+            )}
+          </button>
+        </div>
+
+        {showFAQ && (
+          <div className="faq-list">
+            {faqs.map((faq, index) => (
+              <div className="faq-item" key={index}>
+                <div className="faq-question">Q: {faq.question}</div>
+                <div className="faq-answer">{faq.answer}</div>
+              </div>
+            ))}
+          </div>
+        )}
       </section>
     </div>
   );

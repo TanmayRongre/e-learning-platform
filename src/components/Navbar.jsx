@@ -1,14 +1,15 @@
 import React from 'react';
 import { NavLink, Link } from 'react-router-dom';
 
-export default function Navbar() {
+
+export default function Navbar({ isDark, toggleTheme }) {
   return (
     <nav className="navbar">
       <Link to="/" className="nav-brand">
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
+          width="22"
+          height="22"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -22,31 +23,25 @@ export default function Navbar() {
         </svg>
         EduStream
       </Link>
-      
+
       <ul className="nav-links">
-        <li>
-          <NavLink to="/" end>
-            Home
-          </NavLink>
-        </li>
-        <li>
-          <NavLink to="/courses">
-            Courses
-          </NavLink>
-        </li>
-        <li>
-          <NavLink to="/about">
-            About
-          </NavLink>
-        </li>
-        <li>
-          <NavLink to="/dashboard">
-            Dashboard
-          </NavLink>
-        </li>
+        <li><NavLink to="/" end>Home</NavLink></li>
+        <li><NavLink to="/courses">Courses</NavLink></li>
+        <li><NavLink to="/about">About</NavLink></li>
+        <li><NavLink to="/dashboard">Dashboard</NavLink></li>
       </ul>
 
       <div className="nav-actions">
+        {}
+        <button
+          id="theme-toggle-btn"
+          className="theme-toggle-btn"
+          onClick={toggleTheme}
+          title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+        >
+          {isDark ? '☀️' : '🌙'}
+        </button>
+
         <Link to="/dashboard" className="btn btn-secondary">
           My Classroom
         </Link>
